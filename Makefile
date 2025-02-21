@@ -10,3 +10,9 @@ run:
 publish:
 	./scripts/demo.sh
 
+subscribe:
+	go run ./cmd/routectl -topic alerts -client demo-subscriber
+
+test:
+	go test -race ./...
+
