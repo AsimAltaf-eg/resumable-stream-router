@@ -16,3 +16,9 @@ subscribe:
 test:
 	go test -race ./...
 
+check:
+	go vet ./...
+	go test -race ./...
+
+clean:
+	rm -rf bin
