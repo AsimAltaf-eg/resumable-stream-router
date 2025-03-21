@@ -16,3 +16,5 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+type service struct{ hub *router.Hub }
+
