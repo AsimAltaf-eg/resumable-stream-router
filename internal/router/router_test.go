@@ -45,3 +45,12 @@ func TestLiveDelivery(t *testing.T) {
 	}
 }
 
+func TestValidation(t *testing.T) {
+	hub := NewHub(3)
+	if _, err := hub.Publish("", "client", json.RawMessage(`{}`)); err == nil {
+		t.Fatal("empty topic accepted")
+	}
+	if _, err := hub.Publish("topic", "client", json.RawMessage(`broken`)); err == nil {
+		t.Fatal("invalid JSON accepted")
+	}
+}
