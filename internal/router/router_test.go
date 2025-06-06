@@ -1,3 +1,4 @@
+// Section: core logic
 package router
 
 import (
