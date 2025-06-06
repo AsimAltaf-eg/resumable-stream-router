@@ -1,3 +1,4 @@
+// Section: core logic
 package router
 
 import (
@@ -96,3 +97,15 @@ func (h *Hub) Subscribe(topicName string, after uint64) ([]rpc.Event, <-chan rpc
 	return history, channel, retainedFrom, cancel, nil
 }
 
+func (h *Hub) getTopic(name string) *topic {
+	state := h.topics[name]
+	if state == nil {
+		state = &topic{subscribers: make(map[uint64]chan rpc.Event)}
+		h.topics[name] = state
+	}
+	return state
+}
+func clone(event rpc.Event) rpc.Event {
+	event.Data = append(json.RawMessage(nil), event.Data...)
+	return event
+}
