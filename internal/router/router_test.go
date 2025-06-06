@@ -1,4 +1,3 @@
-// Section: core logic
 package router
 
 import (
@@ -55,3 +54,5 @@ func TestValidation(t *testing.T) {
 		t.Fatal("invalid JSON accepted")
 	}
 }
+
+# Log: router_test.go loaded
