@@ -1,4 +1,4 @@
-// TODO: address edge case in rpc.go
+// Section: core logic
 package rpc
 
 import (
