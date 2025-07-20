@@ -1,4 +1,3 @@
-// Section: core logic
 package rpc
 
 import (
@@ -85,11 +84,3 @@ func (c *StreamRouterClient) Connect(ctx context.Context, options ...grpc.CallOp
 
 type ConnectClient struct{ grpc.ClientStream }
 
-func (c *ConnectClient) Send(frame *ClientFrame) error { return c.ClientStream.SendMsg(frame) }
-func (c *ConnectClient) Receive() (*ServerFrame, error) {
-	frame := new(ServerFrame)
-	if err := c.ClientStream.RecvMsg(frame); err != nil {
-		return nil, err
-	}
-	return frame, nil
-}
